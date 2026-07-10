@@ -1,0 +1,19 @@
+# Blueprint do Render: cria o servico do backend a partir deste repositorio.
+# A base de dados fica no Neon (o Postgres gratuito do Render expira em 30 dias).
+services:
+  - type: web
+    name: bank-system-api
+    runtime: docker
+    rootDir: backend
+    plan: free
+    envVars:
+      - key: DB_URL
+        sync: false
+      - key: DB_USER
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
